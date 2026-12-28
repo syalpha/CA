@@ -52,16 +52,23 @@ YOLO11n pré-entraîné sur COCO, images 640 px, batch 16, 40 époques, arrêt a
 """),
     script("train.py"),
     code("!python src/train.py"),
-    code('display(Image("runs/epi/results.png", width=900))'),
+    code("""
+from IPython.display import SVG
+def montrer(motif):
+    for f in sorted(glob.glob(motif)):
+        print(f)
+        display(SVG(filename=f) if f.endswith(".svg") else Image(f, width=900))
+import glob
+montrer("runs/epi/results.*[g]")
+"""),
     md("## 3. Évaluation : précision, rappel, mAP, réussites et échecs"),
     script("evaluate.py"),
     code("!python src/evaluate.py"),
     code("""
 import pandas as pd
 display(pd.read_csv("resultats/metriques.csv"))
-for f in ["reussites.jpg", "echecs.jpg", "confusion_matrix_normalized.png", "BoxPR_curve.png"]:
-    print(f)
-    display(Image("resultats/" + f, width=900))
+for motif in ["reussites.jpg", "echecs.jpg", "confusion_matrix_normalized.*", "BoxPR_curve.*"]:
+    montrer("resultats/" + motif)
 """),
     md("""
 ## 4. Démonstration
@@ -74,6 +81,8 @@ import glob
 for f in sorted(glob.glob("runs/detect/*.jpg"))[:4]:
     display(Image(f, width=600))
 """),
+    script("video_demo.py"),
+    code("!python src/video_demo.py"),
     code("""
 # Importer une image ou une courte vidéo depuis votre ordinateur
 from google.colab import files
@@ -83,7 +92,7 @@ for nom in files.upload():
 """),
     md("## 5. Télécharger les livrables (dataset, code, modèle, résultats)"),
     code("""
-!zip -qr /content/livrables_epi.zip data src models resultats runs/epi/results.csv runs/epi/results.png runs/epi/args.yaml
+!zip -qr /content/livrables_epi.zip data src models resultats runs/epi
 from google.colab import files
 files.download("/content/livrables_epi.zip")
 """),

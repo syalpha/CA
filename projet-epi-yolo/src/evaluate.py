@@ -94,10 +94,10 @@ def main() -> None:
         for i, c in enumerate(m.box.ap_class_index):
             lignes.append([split, NOMS[c], *(f"{v:.3f}" for v in m.box.class_result(i))])
         if split == "test":
-            for fichier in ("confusion_matrix_normalized.png", "BoxPR_curve.png"):
-                source = Path(m.save_dir) / fichier
-                if source.exists():
-                    (RES / fichier).write_bytes(source.read_bytes())
+            # .png ou .svg selon la version d'Ultralytics
+            for courbe in ("confusion_matrix_normalized", "BoxPR_curve"):
+                for source in Path(m.save_dir).glob(f"{courbe}.*"):
+                    (RES / source.name).write_bytes(source.read_bytes())
     with open(RES / "metriques.csv", "w", newline="") as f:
         csv.writer(f).writerows(lignes)
     for ligne in lignes:

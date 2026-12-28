@@ -1,0 +1,9 @@
+split,classe,precision,rappel,mAP50,mAP50-95
+val,toutes,0.950,0.870,0.923,0.744
+val,personne,0.955,0.898,0.937,0.789
+val,casque,0.936,0.791,0.876,0.676
+val,gilet,0.957,0.923,0.956,0.767
+test,toutes,0.968,0.801,0.872,0.686
+test,personne,0.968,0.862,0.935,0.743
+test,casque,0.952,0.712,0.790,0.613
+test,gilet,0.985,0.829,0.892,0.702
