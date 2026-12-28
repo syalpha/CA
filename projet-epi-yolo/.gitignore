@@ -1,0 +1,5 @@
+telechargement/
+runs/
+__pycache__/
+*.zip
+yolo11n.pt

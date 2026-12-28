@@ -1,0 +1,8 @@
+# chemins relatifs a ce fichier
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: personne
+  1: casque
+  2: gilet
